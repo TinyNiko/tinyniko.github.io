@@ -194,7 +194,7 @@
         </div>
         <div class="col-md-8 col-md-offset-2">
       		<h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>本文是一篇论文阅读，大致会按照论文中的排序进行解读。作者介绍了对Android系统服务进行漏洞挖掘的一种方法，<br>在配备Android9的六款智能手机上上，发现30种独特的崩溃，其中20个已被Google确认。在fuzz中还发现了138个独特的Java异常。</p>
-<a id="more"></a>
+<span id="more"></span>
 
 <h1 id="介绍"><a href="#介绍" class="headerlink" title="介绍"></a>介绍</h1><p>Android最基本的功能由Android系统服务提供，直到2019.10， Google已经收到了数百个跟系统服务相关的漏洞。系统服务可以由java或者C++实现，C++实现的服务通常会包含比较多的漏洞。<br>系统服务会先注册到Service Manager中，用户App通过Service Manager拿到对应服务的接口，然后通过一个叫IBinder::transact(code,data,reply,flags)的RPC接口进行访问，code决定了访问哪个函数，<br>data则是经过序列化的用户数据。因此，我们可以用这种方法测试所有的系统服务，但我们必须知道所有可用接口及其数据格式。<br>因此，就有了3个挑战：</p>
 <ol>
@@ -202,7 +202,7 @@
 <li>接口模型提取：每个接口有code和input语法。我们需要找到所有接口的输入语法，并能够提取出路径约束。</li>
 <li>语义正确的输入生成：Android系统本身会对输入进行各种校验，要实现满足校验的输入会比较困难。</li>
 </ol>
-<p>针对以上几点，作者提出了FANS, 为了解决第一个问题，FANS 先通过 Service Manager获取所有的顶层接口，并利用深层次接口会调用writeStrongBinder这一事实来确认深层次接口（新姿势get）。<br>对于问题2，Android系统使用使用特定的反序列化方法（如readInt32）来解析输入数据，通过识别这些调用顺序，我们可以推断出有效输入语法。对于问题3，利用2中得到的输入顺序进行数据的构造，另外，依靠接口间的关系也可以对他们的数据进行一定推断（这一段建议看看源码，说的不太好理解）。作者将源码开源在<a href="https://github.com/iromise/fans上。" target="_blank" rel="noopener">https://github.com/iromise/fans上。</a></p>
+<p>针对以上几点，作者提出了FANS, 为了解决第一个问题，FANS 先通过 Service Manager获取所有的顶层接口，并利用深层次接口会调用writeStrongBinder这一事实来确认深层次接口（新姿势get）。<br>对于问题2，Android系统使用使用特定的反序列化方法（如readInt32）来解析输入数据，通过识别这些调用顺序，我们可以推断出有效输入语法。对于问题3，利用2中得到的输入顺序进行数据的构造，另外，依靠接口间的关系也可以对他们的数据进行一定推断（这一段建议看看源码，说的不太好理解）。作者将源码开源在<a target="_blank" rel="noopener" href="https://github.com/iromise/fans%E4%B8%8A%E3%80%82">https://github.com/iromise/fans上。</a></p>
 <h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>这一节主要是对Android系统服务的介绍，具体的细节大家可以google一下。作者在论文中放了一张简单的概念图。</p>
 <h1 id="设计"><a href="#设计" class="headerlink" title="设计"></a>设计</h1><p>首先作者先讲了如何选择fuzz方案。</p>
 <ol>
@@ -211,7 +211,7 @@
 <li>如何生成输入，作者提到传统的基于模版的方式需要大量人工，而有的则依赖于现有的通信数据，都不适合。而输入模型实际上是隐藏在代码中的。</li>
 </ol>
 <p>整个系统分成4个部分</p>
-<h2 id="interface-Collector"><a href="#interface-Collector" class="headerlink" title="interface Collector"></a>interface Collector</h2><p>这个阶段主要是把各个接口及其内部接口全部提取出来。作者并不是直接扫描c/c++文件，而是通过编译命令查找，把AIDL生成的部分也找齐。</p>
+<h2 id="interface-Collector"><a href="#interface-Collector" class="headerlink" title="interface Collector"></a>interface Collector</h2><p>这个阶段主要是把各个接口及其内部接口全部提取出来。作者并不是直接扫描c&#x2F;c++文件，而是通过编译命令查找，把AIDL生成的部分也找齐。</p>
 <h2 id="interface-model-Extractor"><a href="#interface-model-Extractor" class="headerlink" title="interface model Extractor"></a>interface model Extractor</h2><p>这个阶段主要是把输入输出的格式及其语义全部提取出来。<br>这个是整个论文的核心。数据的提取遵循完整，精确，方便这三个原则。<br>作者提出2个方案，一个是从服务端代码进行分析，一个是从AST入手。<br>从AST入手的好处是变量名和类型保持不变，从C++文件中可以得到精确的接口，这样使得整个又比较方便。<br>code的提取也是从AST入手，code分布在swich-case结构体中，通过分析就能够拿到对应的数据。<br>输入输出变量提取中，作者讲到了3中变量，分别是顺序变量，条件变量，循环变量。另外作者还讲到了一个Return声明，<br>如果return返回了错误代码，意味着该路径少有漏洞，则需要调整输入，尽量少走此路径。<br>变量的类型同样可以通过AST获取。</p>
 <h2 id="dependency-inferer"><a href="#dependency-inferer" class="headerlink" title="dependency inferer"></a>dependency inferer</h2><p>这个阶段把调用接口的依赖关系分析出来。依赖有2中，一种是接口依赖，还有就是变量依赖。</p>
 <h3 id="接口依赖"><a href="#接口依赖" class="headerlink" title="接口依赖"></a>接口依赖</h3><p>接口依赖又可以分为生成依赖和使用依赖，如果通过一个接口可以返回另一个接口，那么这两个接口存在依赖关系<br>如果一个接口被另一个接口使用，那么这两个接口存在使用关系</p>

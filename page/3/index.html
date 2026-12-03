@@ -211,6 +211,44 @@
         <div class="row">
             <div class="col-md-8 col-md-offset-2 opening-statement">
                 <div class="col-md-4">
+                    <h3><a href="/2020/06/13/frida-travel2/">frida travel2</a></h3>
+                    <span>
+                        <span class="post-meta">
+      <time datetime="2020-06-13T10:13:34.000Z" itemprop="datePublished">
+          2020-06-13
+      </time>
+    
+    
+    | 
+    <a href='/tags/逆向/'>逆向</a>,
+    
+    <a href='/tags/hook/'>hook</a>
+    
+    
+</span>
+                    </span>
+                </div>
+                <div class="col-md-8">
+                    <p>
+                      
+                        <h1 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h1><p>当我刚开始写frida脚本时, 会用python binding的方式去写，比如以下代码</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> frida</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"></span><br><span class="line">device = frida.get_usb_device()</span><br><span class="line">session = device.attach(<span class="string">&quot;package_name&quot;</span>)</span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">on_message</span>(<span class="params">message ,data</span>):</span><br><span class="line">    <span class="built_in">print</span>(message)</span><br><span class="line">    <span class="comment">#print(message[&#x27;payload&#x27;])</span></span><br><span class="line"></span><br><span class="line">src = <span class="string">&quot;&quot;&quot;</span></span><br><span class="line"><span class="string">js code here</span></span><br><span class="line"><span class="string">&quot;&quot;&quot;</span></span><br><span class="line"></span><br><span class="line">script = session.create_script(src)</span><br><span class="line">script.on(<span class="string">&quot;message&quot;</span> , on_message)</span><br><span class="line">script.load()</span><br><span class="line">sys.stdin.read()</span><br></pre></td></tr></table></figure>
+                      
+                    </p>
+                    
+                    <p class="pull-right readMore">
+                        <a href="/2020/06/13/frida-travel2/">Read More...</a>
+                    </p>
+                    
+                </div>
+                <div class="clearfix"></div>
+                <hr class="nogutter">
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2 opening-statement">
+                <div class="col-md-4">
                     <h3><a href="/2020/06/07/leetcode1/">leetcode1</a></h3>
                     <span>
                         <span class="post-meta">
@@ -231,7 +269,7 @@
                       
                         <p>NO177. 第N高的薪水<br>题目：编写一个 SQL 查询，获取 Employee 表中第 n 高的薪水（Salary）。</p>
 <p>code：</p>
-<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> <span class="keyword">FUNCTION</span> getNthHighestSalary(N <span class="built_in">INT</span>) <span class="keyword">RETURNS</span> <span class="built_in">INT</span></span><br><span class="line"><span class="keyword">BEGIN</span> </span><br><span class="line">    <span class="keyword">SET</span> N=N<span class="number">-1</span>;</span><br><span class="line">    RETURN (<span class="keyword">select</span> <span class="keyword">distinct</span> Salary <span class="keyword">from</span> Employee <span class="keyword">order</span> <span class="keyword">by</span> Salary <span class="keyword">desc</span> <span class="keyword">limit</span> N,<span class="number">1</span>);</span><br><span class="line"><span class="keyword">END</span></span><br></pre></td></tr></table></figure>
+<figure class="highlight sql"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">CREATE</span> <span class="keyword">FUNCTION</span> getNthHighestSalary(N <span class="type">INT</span>) <span class="keyword">RETURNS</span> <span class="type">INT</span></span><br><span class="line"><span class="keyword">BEGIN</span> </span><br><span class="line">    <span class="keyword">SET</span> N<span class="operator">=</span>N<span class="number">-1</span>;</span><br><span class="line">    <span class="keyword">RETURN</span> (<span class="keyword">select</span> <span class="keyword">distinct</span> Salary <span class="keyword">from</span> Employee <span class="keyword">order</span> <span class="keyword">by</span> Salary <span class="keyword">desc</span> limit N,<span class="number">1</span>);</span><br><span class="line"><span class="keyword">END</span></span><br></pre></td></tr></table></figure>
                       
                     </p>
                     
@@ -269,7 +307,7 @@
                     <p>
                       
                         <h1 id="frida-java-lang-Object-构造"><a href="#frida-java-lang-Object-构造" class="headerlink" title="frida [java.lang.Object 构造"></a>frida [java.lang.Object 构造</h1><h1 id="背景"><a href="#背景" class="headerlink" title="背景"></a>背景</h1><p>在学习frida的过程中，遇到一个比较有趣的函数，需要对其进行hook，函数如下：</p>
-<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title">foo</span><span class="params">(Object[] data)</span></span>&#123;</span><br><span class="line">    ......</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+<figure class="highlight java"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">public</span> <span class="keyword">static</span> <span class="keyword">void</span> <span class="title function_">foo</span><span class="params">(Object[] data)</span>&#123;</span><br><span class="line">    ......</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
 
 <p>其中data 可以传多个不同类型的数据，比如true,1233,string等，我需要对其进行调用</p>
                       
@@ -423,7 +461,7 @@
                 <div class="col-md-8">
                     <p>
                       
-                        <h2 id="0x0-编译"><a href="#0x0-编译" class="headerlink" title="0x0 编译"></a>0x0 编译</h2><p>首先从网上了解到，github上mono源码有两种，一种是mono自己的，一种是unity3d的，我们需要的就是u3d.因此，需要直接去u3d的git那下载。 下载完后，看网上的指南，有出现了两种，一种是按unity版本来的， 比如unity-5.6，unity-5.0这种，另外一个是unity-mono-4.x这种，鉴于自己没什么经验，就试了两种方法，结果第二种不行。第一种也需要做一定的改动，在根目录下，执行external/buildscript/build_runtime_android.sh 的时候，会下载ndk_r10e,但是这个r10e提供的clang版本是3.5的，所以需要改动krait中的Applcation.mk中的clang版本，然后再次运行runtime脚本就可以编译除mono.so了。</p>
+                        <h2 id="0x0-编译"><a href="#0x0-编译" class="headerlink" title="0x0 编译"></a>0x0 编译</h2><p>首先从网上了解到，github上mono源码有两种，一种是mono自己的，一种是unity3d的，我们需要的就是u3d.因此，需要直接去u3d的git那下载。 下载完后，看网上的指南，有出现了两种，一种是按unity版本来的， 比如unity-5.6，unity-5.0这种，另外一个是unity-mono-4.x这种，鉴于自己没什么经验，就试了两种方法，结果第二种不行。第一种也需要做一定的改动，在根目录下，执行external&#x2F;buildscript&#x2F;build_runtime_android.sh 的时候，会下载ndk_r10e,但是这个r10e提供的clang版本是3.5的，所以需要改动krait中的Applcation.mk中的clang版本，然后再次运行runtime脚本就可以编译除mono.so了。</p>
                       
                     </p>
                     
@@ -499,7 +537,7 @@
                       
                         <h1 id="0x00"><a href="#0x00" class="headerlink" title="0x00"></a>0x00</h1><p>前段时间看看dexclassloader 和pathclassloader  ，发现网上大面积的这种结论</p>
 <blockquote>
-<p>DexClassLoader：能够加载未安装的jar/apk/dex<br>PathClassLoader：只能加载系统中已经安装过的apk</p>
+<p>DexClassLoader：能够加载未安装的jar&#x2F;apk&#x2F;dex<br>PathClassLoader：只能加载系统中已经安装过的apk</p>
 </blockquote>
 <p>真的不知道他们是看的4.x的代码还是什么，感觉就是文章抄来抄去。。。</p>
                       
@@ -542,52 +580,12 @@ github 上提供了安装包https://github.com/QBDI/QBDI/releases share目录下
 官方有python接口，但是他们推荐是用另外的方式
 
 
-preload模式LD_PRELOAD=./libqbdi_tracer.so /bin/lsDYLD_INSERT_LIBRARIES=./libqbdi_tracer.dylib ./ls
-frida 相关
+preload模式LD_PRELOAD&#x3D;.&#x2F;libqbdi_tracer.so &#x2F;bin&#x2F;lsDYLD_INSERT_LIBRARIES&#x3D;.&#x2F;libqbdi_tra
                       
                     </p>
                     
                     <p class="pull-right readMore">
                         <a href="/2020/02/12/qdbi/">Read More...</a>
-                    </p>
-                    
-                </div>
-                <div class="clearfix"></div>
-                <hr class="nogutter">
-            </div>
-        </div>
-        
-        <div class="row">
-            <div class="col-md-8 col-md-offset-2 opening-statement">
-                <div class="col-md-4">
-                    <h3><a href="/2020/02/12/DeviceIdCheck/">DeviceIdCheck</a></h3>
-                    <span>
-                        <span class="post-meta">
-      <time datetime="2020-02-12T15:44:26.000Z" itemprop="datePublished">
-          2020-02-12
-      </time>
-    
-    
-    | 
-    <a href='/tags/Android/'>Android</a>,
-    
-    <a href='/tags/开发/'>开发</a>
-    
-    
-</span>
-                    </span>
-                </div>
-                <div class="col-md-8">
-                    <p>
-                      
-                        <h1 id="Android-IOS-设备指纹"><a href="#Android-IOS-设备指纹" class="headerlink" title="Android/IOS 设备指纹"></a>Android/IOS 设备指纹</h1><blockquote>
-<p>内容非原创，只是引用和总结了一下</p>
-</blockquote>
-                      
-                    </p>
-                    
-                    <p class="pull-right readMore">
-                        <a href="/2020/02/12/DeviceIdCheck/">Read More...</a>
                     </p>
                     
                 </div>

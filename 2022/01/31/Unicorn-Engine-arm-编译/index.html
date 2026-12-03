@@ -196,14 +196,14 @@
         </div>
         <div class="col-md-8 col-md-offset-2">
       		<p>Unicorn Engine 目前已经支持 arm 和 arm64的编译，但我在实际编译的时候，按官网的编译命令并没有成功，遂记录一下问题排查过程。</p>
-<a id="more"></a>
+<span id="more"></span>
 
-<p>在<a href="https://github.com/unicorn-engine/unicorn/blob/master/docs/COMPILE-NIX.md" target="_blank" rel="noopener">官网编译链接</a>中写道：<code>$ NDK=~/android/android-ndk-r20 ./make.sh cross-android_arm</code>, 但我直接用了之后发现并没有成功，错误显示如下图：<br><img src="./unicorn.png"/></p>
+<p>在<a target="_blank" rel="noopener" href="https://github.com/unicorn-engine/unicorn/blob/master/docs/COMPILE-NIX.md">官网编译链接</a>中写道：<code>$ NDK=~/android/android-ndk-r20 ./make.sh cross-android_arm</code>, 但我直接用了之后发现并没有成功，错误显示如下图：<br><img src="./unicorn.png"/></p>
 <p>显然是找不到gcc 的路径，因此，我尝试把ndk的路径加入到PATH中, 但仍然提示我找不到gcc， 后来我 <code>find</code> 了一下，发现ndk里已经没有gcc了，就采用了standalone tools 创建一个独立的编译工具链,</p>
 <blockquote>
-<p>python3 make_standalone_toolchain.py –arch arm –api 21 –install-dir /tmp/my-android-toolchain</p>
+<p>python3 make_standalone_toolchain.py –arch arm –api 21 –install-dir &#x2F;tmp&#x2F;my-android-toolchain</p>
 </blockquote>
-<p>这个文件在build/tools 目录下。</p>
+<p>这个文件在build&#x2F;tools 目录下。</p>
 <p>接着将工具链中的bin目录加入到<code>PATH</code>环境变量中，此时的bin目录中已经包含了<code>arm-linux-androideabi-gcc</code>。 再次运行，发现此时已经能够正常编译出 <code>libunicorn.so</code> 和 <code>libunicorn.a</code> 文件了， 但是samples 目录的编译仍然失败了，<br><img src="./error.png"/><br>可以看到，图中的错误为<code>arm-linux-androideabigcc: Command not found</code>, 文件名并没有对上，需要修改samples 目录下的Makefile文件。</p>
 <img src="./modifygcc.png"/>
 

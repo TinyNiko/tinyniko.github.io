@@ -220,7 +220,7 @@
 <img src="./shiftrows.png" width="50%" height="50%" />
 
 <p><code>MixColumn</code> 中，会存在一个 4 * 4 的数组, 你可以当作是第一行的4个字节，每次都右移一个字节得到下一行。通过这个特征就能够发现是AES.</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0x02, 0x03, 0x01, 0x01,</span><br><span class="line">0x01, 0x02, 0x03, 0x01,</span><br><span class="line">0x01, 0x01, 0x02, 0x03,</span><br><span class="line">0x03, 0x01, 0x01, 0x02</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">0x02, 0x03, 0x01, 0x01,</span><br><span class="line">0x01, 0x02, 0x03, 0x01,</span><br><span class="line">0x01, 0x01, 0x02, 0x03,</span><br><span class="line">0x03, 0x01, 0x01, 0x02</span><br></pre></td></tr></table></figure>
 
 <p>最后是<code>AddRoundkey</code>, 这个就是输入和最开始的扩展密钥进行抑或的过程，比较简单。</p>
 <p>另外在AES中还又一个称之为<code>GaloisMultiplication</code>的乘法运算， 这个也是一个特征。</p>
@@ -234,7 +234,7 @@
 <p>白盒AES的核心是直接把 key 融入到一个表中，这样，AES 算法就变成了一个查表的过程， 攻击者很难拿到原始的key，自然也就无法攻破AES。</p>
 <p>在白盒算法中 <code>AddRoundKey</code> 和 <code>SubBytes</code> 可以 和原始的 <code>Sbox</code> 进行合并，构成一个新的Tbox， 每一轮16个表，10轮就会生成<code>160</code>个表。</p>
 <p>最终算法就变成了</p>
-<figure class="highlight plain"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">state &lt;- plaintext</span><br><span class="line">for r &#x3D; 1 to 9:</span><br><span class="line">	ShiftRows</span><br><span class="line">	TBoxesTyiTables</span><br><span class="line">	XORTables</span><br><span class="line">ShiftRows</span><br><span class="line">Tboxes</span><br><span class="line">ciphertext &lt;- state</span><br></pre></td></tr></table></figure>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">state &lt;- plaintext</span><br><span class="line">for r = 1 to 9:</span><br><span class="line">	ShiftRows</span><br><span class="line">	TBoxesTyiTables</span><br><span class="line">	XORTables</span><br><span class="line">ShiftRows</span><br><span class="line">Tboxes</span><br><span class="line">ciphertext &lt;- state</span><br></pre></td></tr></table></figure>
 
 <p>从安全性上考虑， 这个算法是优于AES的，因为某种程度上，他都可以不算是一个AES了，只不过他的结果刚好和 AES 一致。 攻击者能够想办法拿到160个表，但是无法拿到原始的密钥（实际有办法拿到：）），这就是一种保护。</p>
 <p>从性能上来说，白盒AES将运算转变成了查表，性能上确比原来的 AES要 慢不少了。</p>

@@ -199,9 +199,9 @@
 <h2 id="0x01"><a href="#0x01" class="headerlink" title="0x01"></a>0x01</h2><ol>
 <li><p>首先得有qemu,已经经过buildroot 编译过的mips-gcc<br>这个过程比较费时，网上有相关的说明，就不多说了。<br>下面说说我遇到的几个问题</p>
 </li>
-<li><p>交叉编译mips程序<br>在我编译完buildroot 后， 在output/xxxxx/bin 目录里会有一些mips-linux-gcc<br>,使用这些gcc编译的时候，会出现找不到xxx.bx_real的错误，这里我的解决方法是<br>改名字，然后把bin这个目录加到PATH中。</p>
+<li><p>交叉编译mips程序<br>在我编译完buildroot 后， 在output&#x2F;xxxxx&#x2F;bin 目录里会有一些mips-linux-gcc<br>,使用这些gcc编译的时候，会出现找不到xxx.bx_real的错误，这里我的解决方法是<br>改名字，然后把bin这个目录加到PATH中。</p>
 </li>
-<li><p>sudo chroot . ./qemu_mipsel hello<br>这里的hello是使用动态链接的。<br>报错说 找不到 qemu_mipsel 这个 文件。 在stackoverflow上看到一个解决方案，<br>apt-get install qemu-user-static<br>然后将对应平台的static 文件放到hello所在目录就好， 同时还需要把lib目录放在一起<br>然后就可以执行了。</p>
+<li><p>sudo chroot . .&#x2F;qemu_mipsel hello<br>这里的hello是使用动态链接的。<br>报错说 找不到 qemu_mipsel 这个 文件。 在stackoverflow上看到一个解决方案，<br>apt-get install qemu-user-static<br>然后将对应平台的static 文件放到hello所在目录就好， 同时还需要把lib目录放在一起<br>然后就可以执行了。</p>
 </li>
 </ol>
 
